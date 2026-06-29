@@ -1,0 +1,72 @@
+<div class="dashboard-wrapper">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <h1>Dashboard</h1>
+    <button (click)="logout()">Logout</button>
+  </header>
+
+  <!-- Loading -->
+  @if (isLoading()) {
+    <div class="centered">
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (!isLoading() && errorMessage()) {
+    <div class="centered">
+      <p class="error">{{ errorMessage() }}</p>
+    </div>
+  }
+
+  <!-- Content -->
+  @if (!isLoading() && !errorMessage() && user()) {
+    <main class="content">
+
+      <!-- Welcome Card -->
+      <div class="welcome-card">
+        <div class="avatar">{{ user().username?.charAt(0).toUpperCase() }}</div>
+        <div>
+          <h2>Welcome, {{ user().username }}!</h2>
+          <p class="subtitle">Here's your account details</p>
+        </div>
+      </div>
+
+      <!-- User Info Card -->
+      <div class="info-card">
+        <h3>Profile Information</h3>
+        <div class="info-grid">
+
+          <div class="info-item">
+            <span class="info-label">Username</span>
+            <span class="info-value">{{ user().username }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Email</span>
+            <span class="info-value">{{ user().email }}</span>
+          </div>
+
+          @if (user().createdAt) {
+            <div class="info-item">
+              <span class="info-label">Member Since</span>
+              <span class="info-value">{{ user().createdAt | date:'mediumDate' }}</span>
+            </div>
+          }
+
+          @if (user().role) {
+            <div class="info-item">
+              <span class="info-label">Role</span>
+              <span class="info-value role-badge">{{ user().role }}</span>
+            </div>
+          }
+
+        </div>
+      </div>
+
+    </main>
+  }
+
+</div>

@@ -1,0 +1,118 @@
+.dashboard-wrapper { min-height: 100vh; background: #f0f2f5; }
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.topbar h1 { margin: 0; font-size: 1.5rem; color: #4f46e5; }
+
+.topbar button {
+  padding: 0.5rem 1.25rem;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.topbar button:hover { background: #4338ca; }
+
+/* Loading / Error */
+.centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e0e0e0;
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error { color: #e53e3e; font-size: 1rem; }
+
+/* Content */
+.content { padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* Welcome Card */
+.welcome-card {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.welcome-card h2 { margin: 0 0 0.25rem; font-size: 1.5rem; }
+.welcome-card .subtitle { margin: 0; opacity: 0.85; }
+
+/* Info Card */
+.info-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.info-card h3 {
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  color: #333;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 0.75rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+.info-item { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.info-label { font-size: 0.8rem; color: #888; font-weight: 600; text-transform: uppercase; }
+
+.info-value { font-size: 1rem; color: #333; font-weight: 500; }
+
+.role-badge {
+  display: inline-block;
+  background: #ede9fe;
+  color: #4f46e5;
+  padding: 0.2rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  width: fit-content;
+}
